@@ -46,9 +46,9 @@ The other fields are for review:
 ## Run (on Slurm, from `~/Sozo-Training`)
 
 ```bash
-bash slurm/run_flux_regen_1024p.sh       # 21 jobs
-bash slurm/run_sdxl_regen_1024p.sh       # 21 jobs
-bash slurm/run_kandinsky_regen_512p.sh   # 15 jobs
+bash slurm/experiments/run_flux_regen_1024p.sh       # 21 jobs
+bash slurm/experiments/run_sdxl_regen_1024p.sh       # 21 jobs
+bash slurm/experiments/run_kandinsky_regen_512p.sh   # 15 jobs
 ```
 
 Outputs:
@@ -66,7 +66,7 @@ outputs/logs/                                          same as round 1
   when `SEED` is set. Without `SEED`, they behave as before.
 - `job_sdxl.sbatch`: passes `--strength` (default 0.99, as in round 1).
   The regen launcher sets `STRENGTH=1.0`.
-- `scripts/inpaint.py`: new `--strength` option, accepted only with `--model sdxl`.
+- `experiments/inpaint.py`: new `--strength` option, accepted only with `--model sdxl`.
 
 ## Known limitation
 

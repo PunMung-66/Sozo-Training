@@ -1,17 +1,15 @@
 #!/usr/bin/env bash
 # Regeneration test: edit the Partial outputs from round 1 (Criteria2, Table 3).
-# Run with: bash slurm/run_sdxl_regen_1024p.sh
+# Run with: bash slurm/experiments/run_flux_regen_1024p.sh
 set -Eeuo pipefail
 
 PROJECT_ROOT="$HOME/Sozo-Training"
 cd "$PROJECT_ROOT"
 
-MODEL="sdxl"
-MANIFEST="slurm/inputs/manifest_regen_1024p.json"
-SBATCH_FILE="slurm/job_sdxl.sbatch"
-OUTPUT_DIR="outputs/images/regen/sdxl_1024p"
-# Regenerate the whole mask area (round 1 used 0.99, which kept the old colors).
-export STRENGTH="1.0"
+MODEL="flux"
+MANIFEST="slurm/experiments/inputs/manifest_regen_1024p.json"
+SBATCH_FILE="slurm/experiments/job_flux.sbatch"
+OUTPUT_DIR="outputs/images/regen/flux_1024p"
 
 [[ -f "$MANIFEST" ]]    || { echo "Manifest not found: $MANIFEST" >&2; exit 1; }
 [[ -f "$SBATCH_FILE" ]] || { echo "Sbatch file not found: $SBATCH_FILE" >&2; exit 1; }

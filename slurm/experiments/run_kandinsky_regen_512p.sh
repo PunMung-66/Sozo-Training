@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Regeneration test: edit the Partial outputs from round 1 (Criteria2, Table 3).
-# Run with: bash slurm/run_kandinsky_regen_512p.sh
+# Run with: bash slurm/experiments/run_kandinsky_regen_512p.sh
 set -Eeuo pipefail
 
 PROJECT_ROOT="$HOME/Sozo-Training"
 cd "$PROJECT_ROOT"
 
 MODEL="kandinsky"
-MANIFEST="slurm/inputs/manifest_regen_512p.json"
-SBATCH_FILE="slurm/job_kandinsky.sbatch"
+MANIFEST="slurm/experiments/inputs/manifest_regen_512p.json"
+SBATCH_FILE="slurm/experiments/job_kandinsky.sbatch"
 OUTPUT_DIR="outputs/images/regen/kandinsky_512p"
 
 [[ -f "$MANIFEST" ]]    || { echo "Manifest not found: $MANIFEST" >&2; exit 1; }

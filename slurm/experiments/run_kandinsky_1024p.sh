@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Run with: bash slurm/run_flux_512p.sh
+# Run with: bash slurm/experiments/run_kandinsky_1024p.sh
 set -Eeuo pipefail
 
 PROJECT_ROOT="$HOME/Sozo-Training"
 cd "$PROJECT_ROOT"
 
-MODEL="flux"
-MANIFEST="slurm/inputs/manifest_512p.json"
-SBATCH_FILE="slurm/job_flux.sbatch"
-OUTPUT_DIR="outputs/images/flux_512p"
+MODEL="kandinsky"
+MANIFEST="slurm/experiments/inputs/manifest_1024p.json"
+SBATCH_FILE="slurm/experiments/job_kandinsky.sbatch"
+OUTPUT_DIR="outputs/images/kandinsky_1024p"
 
 [[ -f "$MANIFEST" ]]    || { echo "Manifest not found: $MANIFEST" >&2; exit 1; }
 [[ -f "$SBATCH_FILE" ]] || { echo "Sbatch file not found: $SBATCH_FILE" >&2; exit 1; }

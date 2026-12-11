@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Submit from the project root with: sbatch slurm/job_flux.sbatch
+# Submit from the project root with: sbatch slurm/experiments/job_flux.sbatch
 # Accept the FLUX.1 Fill model license and run `hf auth login` on Slurm first.
 # The 50G RAM request supports loading this large model with CPU offload.
 #SBATCH --job-name=flux-fill
@@ -17,8 +17,8 @@ set -Eeuo pipefail
 PROJECT_ROOT="$HOME/Sozo-Training"
 cd "$PROJECT_ROOT"
 
-INPUT_IMAGE="${INPUT_IMAGE:-slurm/inputs/image.png}"
-MASK_IMAGE="${MASK_IMAGE:-slurm/inputs/mask.png}"
+INPUT_IMAGE="${INPUT_IMAGE:-slurm/experiments/inputs/image.png}"
+MASK_IMAGE="${MASK_IMAGE:-slurm/experiments/inputs/mask.png}"
 OUTPUT_IMAGE="${OUTPUT_IMAGE:-outputs/images/flux_fill_${SLURM_JOB_ID:-$(date +%Y%m%d_%H%M%S)}.png}"
 PROMPT="${PROMPT:-a black cat with glowing eyes, highly detailed}"
 DEVICE="${DEVICE:-auto}"
@@ -35,7 +35,7 @@ fi
 
 mkdir -p "$(dirname "$OUTPUT_IMAGE")"
 
-python scripts/inpaint.py \
+python experiments/inpaint.py \
     --model flux-fill \
     --image "$INPUT_IMAGE" \
     --mask "$MASK_IMAGE" \

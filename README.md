@@ -46,7 +46,7 @@ ansible-playbook slurm3_fetch_dataset.yml
 
 Add `--limit HOST` to a command to target one Slurm account. The setup playbook
 installs Git, `uv`, and DVC, clones the project, creates its virtual environment,
-and installs packages from `scripts/requirement.txt`. The fetch-code playbook
+and installs packages from `experiments/requirement.txt`. The fetch-code playbook
 updates the remote checkout from `main` and can overwrite changes made there.
 The dataset playbook runs `dvc pull`; the final playbook runs `slurm/job.sbatch`
 with `sbatch` if it contains `#SBATCH` directives, or with `bash` otherwise.
@@ -99,7 +99,7 @@ the SSH key can also be overridden with `SSH_KEY`.
 ## 7. Generate an inpainted image with Kandinsky 2.2, SDXL, or FLUX.1 Fill
 
 Use Python 3.10 or newer. From the project root, create and activate a virtual
-environment and install all generation dependencies. `scripts/requirement.txt`
+environment and install all generation dependencies. `experiments/requirement.txt`
 includes the PyTorch CUDA 12.8 package source and a PyTorch version that supports
 the RTX 5080's Blackwell architecture:
 
@@ -107,20 +107,20 @@ the RTX 5080's Blackwell architecture:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r scripts/requirement.txt
+python -m pip install -r experiments/requirement.txt
 ```
 
 To check driver visibility and PyTorch CUDA support at any time:
 
 ```bash
-python scripts/check_gpu.py
+python experiments/check_gpu.py
 nvidia-smi
 ```
 
 The generator runs the same check automatically before each run that may use
 CUDA (`--device auto` or `--device cuda`). `nvidia-smi` seeing a GPU does not
 guarantee that PyTorch can use it. Put the source image and a same-sized mask at
-`scripts/inputs/image.png` and `scripts/inputs/mask.png`. White mask pixels are
+`experiments/inputs/image.png` and `experiments/inputs/mask.png`. White mask pixels are
 regenerated and black pixels are preserved. Kandinsky requires image dimensions
 to be multiples of 64; SDXL requires multiples of 8; FLUX.1 Fill requires
 multiples of 16.
@@ -130,10 +130,10 @@ PyTorch reports a usable GPU, with CPU model offload enabled; otherwise it runs
 on CPU. Use `--device cuda` to require CUDA or `--device cpu` to force CPU:
 
 ```bash
-python scripts/inpaint.py \
+python experiments/inpaint.py \
   --model kandinsky \
-  --image scripts/inputs/image.png \
-  --mask scripts/inputs/mask.png \
+  --image experiments/inputs/image.png \
+  --mask experiments/inputs/mask.png \
   --prompt "a black cat with glowing eyes, highly detailed" \
   --negative "bad anatomy, deformed, ugly, blurry" \
   --output outputs/inpainted.png \
@@ -150,10 +150,10 @@ prompt, so omit `--negative` for that model.
 For example:
 
 ```bash
-python scripts/inpaint.py \
+python experiments/inpaint.py \
   --model flux-fill \
-  --image scripts/inputs/image.png \
-  --mask scripts/inputs/mask.png \
+  --image experiments/inputs/image.png \
+  --mask experiments/inputs/mask.png \
   --prompt "a black cat with glowing eyes, highly detailed" \
   --output outputs/flux_fill.png \
   --device auto \
@@ -164,7 +164,7 @@ FLUX.1 Fill [dev] is a large (12-billion-parameter) gated model. Accept its
 license and configure Hugging Face access before the first download. CUDA runs
 use CPU model offload to reduce GPU memory use; they still need substantial
 system RAM and GPU memory. The model's license governs how generated outputs
-may be used. `scripts/requirement.txt` requires Diffusers 0.32.0 or newer for
+may be used. `experiments/requirement.txt` requires Diffusers 0.32.0 or newer for
 `FluxFillPipeline`; reinstall the requirements in your environment to upgrade
 an older Diffusers version.
 
@@ -177,22 +177,22 @@ setting `HF_HUB_OFFLINE=1`.
 Submit the script from the project root on Slurm:
 
 ```bash
-sbatch slurm/job_kandinsky.sbatch
+sbatch slurm/experiments/job_kandinsky.sbatch
 ```
 
 It preserves the existing Slurm resource profile and uses the Kandinsky
-configuration from `slurm/job_kandinsky.sbatch`. Input image, mask, prompt,
+configuration from `slurm/experiments/job_kandinsky.sbatch`. Input image, mask, prompt,
 output, device, and step count can be overridden with environment variables.
 CUDA is checked by the generator automatically when `DEVICE` is `auto` or
 `cuda`; `auto` falls back to CPU if PyTorch cannot use the GPU.
 
 ```bash
 PROMPT="a black cat" \
-INPUT_IMAGE="scripts/inputs/image.png" \
-MASK_IMAGE="scripts/inputs/mask.png" \
+INPUT_IMAGE="experiments/inputs/image.png" \
+MASK_IMAGE="experiments/inputs/mask.png" \
 OUTPUT_IMAGE="outputs/cat.png" \
 DEVICE=auto \
-bash slurm/job_kandinsky.sbatch
+bash slurm/experiments/job_kandinsky.sbatch
 ```
 
 ### Run the FLUX.1 Fill job
@@ -201,10 +201,10 @@ From the project root on Slurm, after accepting the model license and running
 `hf auth login` on that account:
 
 ```bash
-sbatch slurm/job_flux.sbatch
+sbatch slurm/experiments/job_flux.sbatch
 ```
 
-The job reads `slurm/inputs/image.png` and `slurm/inputs/mask.png` by default,
+The job reads `slurm/experiments/inputs/image.png` and `slurm/experiments/inputs/mask.png` by default,
 saves generated images under `slurm/outputs/images/`, and writes Slurm stdout
 and stderr logs beside the batch file. Override `INPUT_IMAGE`, `MASK_IMAGE`,
 `OUTPUT_IMAGE`, `PROMPT`, `DEVICE`, `STEPS`, or `GUIDANCE_SCALE` when submitting.
@@ -215,5 +215,5 @@ You can also run it directly with Bash for local testing; Slurm directives are
 ignored in that case:
 
 ```bash
-bash slurm/job_flux.sbatch
+bash slurm/experiments/job_flux.sbatch
 ```

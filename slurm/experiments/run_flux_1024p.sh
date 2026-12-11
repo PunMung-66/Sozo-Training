@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Run with: bash slurm/run_flux_1024p.sh
+# Run with: bash slurm/experiments/run_flux_1024p.sh
 set -Eeuo pipefail
 
 PROJECT_ROOT="$HOME/Sozo-Training"
 cd "$PROJECT_ROOT"
 
 MODEL="flux"
-MANIFEST="slurm/inputs/manifest_1024p.json"
-SBATCH_FILE="slurm/job_flux.sbatch"
+MANIFEST="slurm/experiments/inputs/manifest_1024p.json"
+SBATCH_FILE="slurm/experiments/job_flux.sbatch"
 OUTPUT_DIR="outputs/images/flux_1024p"
 
 [[ -f "$MANIFEST" ]]    || { echo "Manifest not found: $MANIFEST" >&2; exit 1; }

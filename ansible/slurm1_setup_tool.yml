@@ -158,7 +158,7 @@
           - --python
           - "{{ project_path }}/{{ repo_name }}/venv/bin/python"
           - --requirements
-          - "{{ project_path }}/{{ repo_name }}/scripts/requirement.txt"
+          - "{{ project_path }}/{{ repo_name }}/experiments/requirement.txt"
       register: requirements_install
       changed_when: "'Installed' in requirements_install.stdout or 'Uninstalled' in requirements_install.stdout"
 
