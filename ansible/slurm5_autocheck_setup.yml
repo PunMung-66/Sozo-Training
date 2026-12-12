@@ -11,6 +11,10 @@
     ollama_bin: "{{ ollama_prefix }}/bin/ollama"
     ollama_models_dir: "{{ ansible_env.HOME }}/.ollama/models"   # ~6 GB for qwen2.5vl:7b
     ollama_setup_port: 11534                                     # temporary server used only to pull the model
+    # Always-on `ollama serve` as a systemd service on 127.0.0.1:11434, so `ollama list/run` just work.
+    # auto = only when Ansible logs in as root and the server has systemd (sozo_server yes, ben_slurm no).
+    # Autocheck jobs don't need it: job_check.sbatch starts its own server on another port.
+    ollama_service: auto                                         # auto | true | false
 
   tasks:
     - name: Check that the project and its venv exist
@@ -63,17 +67,33 @@
         tmp="$(mktemp -d)"
         trap 'rm -rf "$tmp"' EXIT
         base="https://ollama.com/download/ollama-linux-{{ ollama_arch }}"
+        venv_py="{{ repo_dir }}/venv/bin/python"
         mkdir -p "{{ ollama_prefix }}"
-        if curl -fsSL "${base}.tgz" -o "$tmp/ollama.tgz"; then
+        # Current releases are .tar.zst; older ones were .tgz.
+        if curl -fsSL "${base}.tar.zst" -o "$tmp/ollama.tar.zst"; then
+          if command -v unzstd >/dev/null 2>&1 || command -v zstd >/dev/null 2>&1; then
+            echo "Unpacking with zstd"
+            zstd -dc "$tmp/ollama.tar.zst" 2>/dev/null | tar -x -C "{{ ollama_prefix }}" \
+              || unzstd -c "$tmp/ollama.tar.zst" | tar -x -C "{{ ollama_prefix }}"
+          else
+            # No zstd on this server (and no root to install it): unpack with Python.
+            echo "zstd not found: unpacking with the Python 'zstandard' package in the venv"
+            if ! "$venv_py" -c "import zstandard" 2>/dev/null; then
+              "$venv_py" -m pip install -q zstandard 2>/dev/null \
+                || uv pip install -q --python "$venv_py" zstandard
+            fi
+            "$venv_py" -c 'import sys, zstandard; zstandard.ZstdDecompressor().copy_stream(open(sys.argv[1], "rb"), sys.stdout.buffer)' \
+              "$tmp/ollama.tar.zst" | tar -x -C "{{ ollama_prefix }}"
+          fi
+        elif curl -fsSL "${base}.tgz" -o "$tmp/ollama.tgz"; then
           tar -xzf "$tmp/ollama.tgz" -C "{{ ollama_prefix }}"
-        elif curl -fsSL "${base}.tar.zst" -o "$tmp/ollama.tar.zst"; then
-          tar --use-compress-program=unzstd -xf "$tmp/ollama.tar.zst" -C "{{ ollama_prefix }}"
         else
-          echo "Could not download Ollama from ${base}.tgz or ${base}.tar.zst" >&2
+          echo "Could not download Ollama from ${base}.tar.zst or ${base}.tgz" >&2
           exit 1
         fi
       args:
         executable: /bin/bash
+      changed_when: true
       when: ollama_check.rc != 0
 
     - name: Verify Ollama
@@ -107,6 +127,60 @@
       register: qwen_pull
       changed_when: "'PULLED' in qwen_pull.stdout"
 
+    - name: Decide whether to set up the Ollama service
+      ansible.builtin.set_fact:
+        want_ollama_service: >-
+          {{ (ollama_service | string | lower == 'true')
+             or (ollama_service | string | lower == 'auto'
+                 and ansible_facts['user_id'] == 'root'
+                 and ansible_facts['service_mgr'] == 'systemd') }}
+
+    - name: Fail if the service was asked for but can't be made here
+      ansible.builtin.fail:
+        msg: "ollama_service=true needs root and systemd (user {{ ansible_facts['user_id'] }}, init {{ ansible_facts['service_mgr'] }})."
+      when: want_ollama_service | bool and (ansible_facts['user_id'] != 'root' or ansible_facts['service_mgr'] != 'systemd')
+
+    - name: Write the Ollama systemd service
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/ollama.service
+        mode: "0644"
+        content: |
+          # Managed by Sozo ansible (slurm5_autocheck_setup.yml)
+          [Unit]
+          Description=Ollama
+          After=network-online.target
+          Wants=network-online.target
+
+          [Service]
+          ExecStart={{ ollama_bin }} serve
+          Environment=HOME={{ ansible_env.HOME }}
+          Environment=OLLAMA_MODELS={{ ollama_models_dir }}
+          Environment=OLLAMA_HOST=127.0.0.1:11434
+          Restart=always
+          RestartSec=3
+
+          [Install]
+          WantedBy=multi-user.target
+      register: ollama_unit
+      when: want_ollama_service | bool
+
+    - name: Enable and (re)start the Ollama service
+      ansible.builtin.systemd:
+        name: ollama
+        daemon_reload: true
+        enabled: true
+        state: "{{ 'restarted' if ollama_unit.changed else 'started' }}"
+      when: want_ollama_service | bool
+
+    - name: Wait for the Ollama service to answer
+      ansible.builtin.uri:
+        url: http://127.0.0.1:11434/api/version
+      register: ollama_service_check
+      retries: 15
+      delay: 2
+      until: ollama_service_check.status == 200
+      when: want_ollama_service | bool
+
     - name: Check disk use of the models folder
       ansible.builtin.command:
         argv: ["du", "-sh", "{{ ollama_models_dir }}"]
@@ -119,4 +193,8 @@
           - "Ollama: {{ ollama_version.stdout_lines | last }} at {{ ollama_bin }}"
           - "Model: {{ qwen_model }} ({{ 'already there' if 'ALREADY_PRESENT' in qwen_pull.stdout else 'downloaded now' }})"
           - "Models folder: {{ models_du.stdout }}"
+          - >-
+            {{ 'Service: ollama.service running 127.0.0.1:11434 (starts at boot)'
+               if want_ollama_service | bool
+               else 'Service: not set up (needs root + systemd); start it by hand with: nohup ollama serve &' }}
           - "Next: sozo_ctl -> autocheck (generate and/or check a run)."
