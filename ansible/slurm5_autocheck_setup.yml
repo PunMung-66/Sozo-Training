@@ -1,0 +1,122 @@
+---
+# autocheck setup (once per server): Ollama in ~/.local (no root needed) + the Qwen model from
+# autocheck/configs/base.yaml (dsg.model). Run after slurm1_setup_tool.yml (repo + venv).
+- name: Set up Ollama and Qwen for autocheck
+  hosts: server
+  gather_facts: true
+
+  vars:
+    repo_dir: "{{ project_path }}/{{ repo_name }}"
+    ollama_prefix: "{{ ansible_env.HOME }}/.local"
+    ollama_bin: "{{ ollama_prefix }}/bin/ollama"
+    ollama_models_dir: "{{ ansible_env.HOME }}/.ollama/models"   # ~6 GB for qwen2.5vl:7b
+    ollama_setup_port: 11534                                     # temporary server used only to pull the model
+
+  tasks:
+    - name: Check that the project and its venv exist
+      ansible.builtin.stat:
+        path: "{{ repo_dir }}/venv/bin/python"
+      register: venv_python
+
+    - name: Fail if setup has not been run
+      ansible.builtin.fail:
+        msg: "No venv at {{ repo_dir }}/venv. Run 'setup' (slurm1_setup_tool.yml) first."
+      when: not venv_python.stat.exists
+
+    - name: Check that the autocheck packages are installed in the venv
+      ansible.builtin.command:
+        argv:
+          - "{{ repo_dir }}/venv/bin/python"
+          - -c
+          - "import yaml, PIL, ollama, peft, diffusers"
+      register: autocheck_imports
+      changed_when: false
+      failed_when: false
+
+    - name: Fail if autocheck packages are missing
+      ansible.builtin.fail:
+        msg: >-
+          The venv is missing autocheck packages ({{ autocheck_imports.stderr_lines | last | default('') }}).
+          Run 'code' to get the latest repo, then 'setup' to install autocheck/requirements.txt.
+      when: autocheck_imports.rc != 0
+
+    - name: Read the Qwen model name from base.yaml
+      ansible.builtin.slurp:
+        src: "{{ repo_dir }}/autocheck/configs/base.yaml"
+      register: base_yaml_raw
+
+    - name: Set the model name
+      ansible.builtin.set_fact:
+        qwen_model: "{{ (base_yaml_raw.content | b64decode | from_yaml).dsg.model }}"
+        ollama_arch: "{{ 'arm64' if ansible_architecture in ['aarch64', 'arm64'] else 'amd64' }}"
+
+    - name: Check whether Ollama is installed
+      ansible.builtin.command:
+        argv: ["{{ ollama_bin }}", "--version"]
+      register: ollama_check
+      changed_when: false
+      failed_when: false
+
+    - name: Install Ollama into ~/.local (no root)
+      ansible.builtin.shell: |
+        set -euo pipefail
+        tmp="$(mktemp -d)"
+        trap 'rm -rf "$tmp"' EXIT
+        base="https://ollama.com/download/ollama-linux-{{ ollama_arch }}"
+        mkdir -p "{{ ollama_prefix }}"
+        if curl -fsSL "${base}.tgz" -o "$tmp/ollama.tgz"; then
+          tar -xzf "$tmp/ollama.tgz" -C "{{ ollama_prefix }}"
+        elif curl -fsSL "${base}.tar.zst" -o "$tmp/ollama.tar.zst"; then
+          tar --use-compress-program=unzstd -xf "$tmp/ollama.tar.zst" -C "{{ ollama_prefix }}"
+        else
+          echo "Could not download Ollama from ${base}.tgz or ${base}.tar.zst" >&2
+          exit 1
+        fi
+      args:
+        executable: /bin/bash
+      when: ollama_check.rc != 0
+
+    - name: Verify Ollama
+      ansible.builtin.command:
+        argv: ["{{ ollama_bin }}", "--version"]
+      register: ollama_version
+      changed_when: false
+
+    - name: Pull the Qwen model (starts a temporary Ollama server, then stops it)
+      ansible.builtin.shell: |
+        set -euo pipefail
+        export OLLAMA_MODELS="{{ ollama_models_dir }}"
+        export OLLAMA_HOST="127.0.0.1:{{ ollama_setup_port }}"
+        mkdir -p "$OLLAMA_MODELS"
+        "{{ ollama_bin }}" serve > /tmp/ollama_setup_$$.log 2>&1 &
+        pid=$!
+        trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -f /tmp/ollama_setup_$$.log' EXIT
+        for _ in $(seq 1 30); do
+          curl -sf "http://$OLLAMA_HOST/api/version" >/dev/null 2>&1 && break
+          sleep 1
+        done
+        if "{{ ollama_bin }}" list | awk 'NR > 1 {print $1}' | grep -qx "{{ qwen_model }}"; then
+          echo "ALREADY_PRESENT {{ qwen_model }}"
+        else
+          "{{ ollama_bin }}" pull "{{ qwen_model }}"
+          echo "PULLED {{ qwen_model }}"
+        fi
+        "{{ ollama_bin }}" list
+      args:
+        executable: /bin/bash
+      register: qwen_pull
+      changed_when: "'PULLED' in qwen_pull.stdout"
+
+    - name: Check disk use of the models folder
+      ansible.builtin.command:
+        argv: ["du", "-sh", "{{ ollama_models_dir }}"]
+      register: models_du
+      changed_when: false
+
+    - name: Show the result
+      ansible.builtin.debug:
+        msg:
+          - "Ollama: {{ ollama_version.stdout_lines | last }} at {{ ollama_bin }}"
+          - "Model: {{ qwen_model }} ({{ 'already there' if 'ALREADY_PRESENT' in qwen_pull.stdout else 'downloaded now' }})"
+          - "Models folder: {{ models_du.stdout }}"
+          - "Next: sozo_ctl -> autocheck (generate and/or check a run)."

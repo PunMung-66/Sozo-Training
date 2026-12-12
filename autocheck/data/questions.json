@@ -1,0 +1,3825 @@
+{
+  "source": "autocheck/data/test_set.json",
+  "questions": {
+    "ns_s1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "black",
+        "text": "Is the nightstand black?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ns_s2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "light wood",
+        "text": "Is the nightstand made of light wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ns_m1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "dark wood",
+        "text": "Is the nightstand body made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the nightstand handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ns_m2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the nightstand body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the nightstand body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "top",
+        "value": "light wood",
+        "text": "Is the nightstand top made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the nightstand have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "legs",
+        "value": "black",
+        "text": "Are the nightstand legs black?",
+        "depends_on": [
+          5
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the nightstand legs made of metal?",
+        "depends_on": [
+          5
+        ]
+      }
+    ],
+    "ns_m3": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "light green",
+        "text": "Is the nightstand body light green?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the nightstand body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "drawer fronts",
+        "value": "light green",
+        "text": "Are the nightstand drawer fronts light green?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "drawer fronts",
+        "value": "painted wood",
+        "text": "Are the nightstand drawer fronts made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "handles",
+        "value": "light wood",
+        "text": "Are the nightstand handles made of light wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ns_l1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "beige",
+        "text": "Is the nightstand body beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "wicker",
+        "text": "Is the nightstand body made of wicker?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "top",
+        "value": "gray",
+        "text": "Is the nightstand top gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "top",
+        "value": "painted wood",
+        "text": "Is the nightstand top made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "drawer fronts",
+        "value": "beige",
+        "text": "Are the nightstand drawer fronts beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "drawer fronts",
+        "value": "wicker",
+        "text": "Are the nightstand drawer fronts made of wicker?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the nightstand handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 9,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 10,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the nightstand have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 11,
+        "type": "color",
+        "part": "legs",
+        "value": "gold",
+        "text": "Are the nightstand legs gold?",
+        "depends_on": [
+          10
+        ]
+      },
+      {
+        "id": 12,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the nightstand legs made of metal?",
+        "depends_on": [
+          10
+        ]
+      }
+    ],
+    "ns_l2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "dark blue",
+        "text": "Is the nightstand body dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the nightstand body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "top",
+        "value": "light wood",
+        "text": "Is the nightstand top made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "drawer fronts",
+        "value": "dark blue",
+        "text": "Are the nightstand drawer fronts dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "drawer fronts",
+        "value": "painted wood",
+        "text": "Are the nightstand drawer fronts made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the nightstand handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 9,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the nightstand have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 10,
+        "type": "color",
+        "part": "legs",
+        "value": "brown",
+        "text": "Are the nightstand legs brown?",
+        "depends_on": [
+          9
+        ]
+      },
+      {
+        "id": 11,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the nightstand legs made of metal?",
+        "depends_on": [
+          9
+        ]
+      }
+    ],
+    "ns_c1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the nightstand body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the nightstand body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "top",
+        "value": "black",
+        "text": "Is the nightstand top black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "top",
+        "value": "painted wood",
+        "text": "Is the nightstand top made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "handles",
+        "value": "black",
+        "text": "Are the nightstand handles black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the nightstand have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 9,
+        "type": "color",
+        "part": "legs",
+        "value": "black",
+        "text": "Are the nightstand legs black?",
+        "depends_on": [
+          8
+        ]
+      },
+      {
+        "id": 10,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the nightstand legs made of metal?",
+        "depends_on": [
+          8
+        ]
+      }
+    ],
+    "ns_f1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "dark wood",
+        "text": "Is the nightstand body made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the nightstand handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ns_f2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the nightstand body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the nightstand body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "top",
+        "value": "light wood",
+        "text": "Is the nightstand top made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the nightstand have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "legs",
+        "value": "black",
+        "text": "Are the nightstand legs black?",
+        "depends_on": [
+          5
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the nightstand legs made of metal?",
+        "depends_on": [
+          5
+        ]
+      }
+    ],
+    "lp_s1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "stand",
+        "value": "white",
+        "text": "Is the lamp white?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "lp_s2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "stand",
+        "value": "ceramic",
+        "text": "Is the lamp made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "lp_m1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "beige",
+        "text": "Is the lamp shade beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "gold",
+        "text": "Is the lamp stand gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "metal",
+        "text": "Is the lamp stand made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "lp_m2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "white",
+        "text": "Is the lamp shade white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "stand",
+        "value": "light wood",
+        "text": "Is the lamp stand made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "base",
+        "value": "dark wood",
+        "text": "Is the lamp base made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "lp_m3": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "white",
+        "text": "Is the lamp shade white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "gray",
+        "text": "Is the lamp stand gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "ceramic",
+        "text": "Is the lamp stand made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "base",
+        "value": "gray",
+        "text": "Is the lamp base gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "base",
+        "value": "ceramic",
+        "text": "Is the lamp base made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "lp_l1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "brown",
+        "text": "Is the lamp shade brown?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "wicker",
+        "text": "Is the lamp shade made of wicker?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "black",
+        "text": "Is the lamp stand black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "metal",
+        "text": "Is the lamp stand made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "base",
+        "value": "black",
+        "text": "Is the lamp base black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "base",
+        "value": "metal",
+        "text": "Is the lamp base made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "part",
+        "part": "arm",
+        "value": "arm",
+        "text": "Does the lamp have an arm?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 9,
+        "type": "color",
+        "part": "arm",
+        "value": "black",
+        "text": "Is the lamp arm black?",
+        "depends_on": [
+          8
+        ]
+      },
+      {
+        "id": 10,
+        "type": "material",
+        "part": "arm",
+        "value": "metal",
+        "text": "Is the lamp arm made of metal?",
+        "depends_on": [
+          8
+        ]
+      }
+    ],
+    "lp_l2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "white",
+        "text": "Is the lamp shade white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "light green",
+        "text": "Is the lamp stand light green?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "ceramic",
+        "text": "Is the lamp stand made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "base",
+        "value": "dark wood",
+        "text": "Is the lamp base made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "part",
+        "part": "arm",
+        "value": "arm",
+        "text": "Does the lamp have an arm?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "color",
+        "part": "arm",
+        "value": "gold",
+        "text": "Is the lamp arm gold?",
+        "depends_on": [
+          7
+        ]
+      },
+      {
+        "id": 9,
+        "type": "material",
+        "part": "arm",
+        "value": "metal",
+        "text": "Is the lamp arm made of metal?",
+        "depends_on": [
+          7
+        ]
+      }
+    ],
+    "lp_c1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "dark blue",
+        "text": "Is the lamp shade dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "white",
+        "text": "Is the lamp stand white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "ceramic",
+        "text": "Is the lamp stand made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "base",
+        "value": "gold",
+        "text": "Is the lamp base gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "base",
+        "value": "metal",
+        "text": "Is the lamp base made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "lp_f1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "beige",
+        "text": "Is the lamp shade beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "gold",
+        "text": "Is the lamp stand gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "metal",
+        "text": "Is the lamp stand made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "lp_f2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "white",
+        "text": "Is the lamp shade white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "stand",
+        "value": "light wood",
+        "text": "Is the lamp stand made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "base",
+        "value": "dark wood",
+        "text": "Is the lamp base made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "bd_s1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "dark blue",
+        "text": "Is the bed dark blue?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "bd_s2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "frame",
+        "value": "dark wood",
+        "text": "Is the bed made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "bd_m1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "headboard",
+        "value": "gray",
+        "text": "Is the bed headboard gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "headboard",
+        "value": "velvet",
+        "text": "Is the bed headboard made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "bedding",
+        "value": "white",
+        "text": "Is the bedding white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "bd_m2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "frame",
+        "value": "light wood",
+        "text": "Is the bed frame made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "bedding",
+        "value": "beige",
+        "text": "Is the bedding beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "pillows",
+        "value": "beige",
+        "text": "Are the pillows beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "pillows",
+        "value": "fabric",
+        "text": "Are the pillows made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "bd_m3": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "black",
+        "text": "Is the bed frame black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "metal",
+        "text": "Is the bed frame made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "bedding",
+        "value": "white",
+        "text": "Is the bedding white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the bed have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "legs",
+        "value": "gold",
+        "text": "Are the bed legs gold?",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "id": 8,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the bed legs made of metal?",
+        "depends_on": [
+          6
+        ]
+      }
+    ],
+    "bd_l1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "dark blue",
+        "text": "Is the bed frame dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "velvet",
+        "text": "Is the bed frame made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "headboard",
+        "value": "dark blue",
+        "text": "Is the bed headboard dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "headboard",
+        "value": "velvet",
+        "text": "Is the bed headboard made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "bedding",
+        "value": "white",
+        "text": "Is the bedding white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "color",
+        "part": "pillows",
+        "value": "light green",
+        "text": "Are the pillows light green?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 9,
+        "type": "material",
+        "part": "pillows",
+        "value": "velvet",
+        "text": "Are the pillows made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 10,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the bed have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 11,
+        "type": "color",
+        "part": "legs",
+        "value": "gold",
+        "text": "Are the bed legs gold?",
+        "depends_on": [
+          10
+        ]
+      },
+      {
+        "id": 12,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the bed legs made of metal?",
+        "depends_on": [
+          10
+        ]
+      }
+    ],
+    "bd_l2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "white",
+        "text": "Is the bed frame white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "painted wood",
+        "text": "Is the bed frame made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "headboard",
+        "value": "brown",
+        "text": "Is the bed headboard brown?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "headboard",
+        "value": "wicker",
+        "text": "Is the bed headboard made of wicker?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "bedding",
+        "value": "gray",
+        "text": "Is the bedding gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "color",
+        "part": "pillows",
+        "value": "white",
+        "text": "Are the pillows white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 9,
+        "type": "material",
+        "part": "pillows",
+        "value": "fabric",
+        "text": "Are the pillows made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 10,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the bed have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 11,
+        "type": "material",
+        "part": "legs",
+        "value": "light wood",
+        "text": "Are the bed legs made of light wood?",
+        "depends_on": [
+          10
+        ]
+      }
+    ],
+    "bd_c1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "white",
+        "text": "Is the bed frame white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "painted wood",
+        "text": "Is the bed frame made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "headboard",
+        "value": "black",
+        "text": "Is the bed headboard black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "headboard",
+        "value": "velvet",
+        "text": "Is the bed headboard made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "bedding",
+        "value": "black",
+        "text": "Is the bedding black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "bd_f1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "headboard",
+        "value": "gray",
+        "text": "Is the bed headboard gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "headboard",
+        "value": "velvet",
+        "text": "Is the bed headboard made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "bedding",
+        "value": "white",
+        "text": "Is the bedding white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "bd_f2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "frame",
+        "value": "light wood",
+        "text": "Is the bed frame made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "bedding",
+        "value": "beige",
+        "text": "Is the bedding beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "pillows",
+        "value": "beige",
+        "text": "Are the pillows beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "pillows",
+        "value": "fabric",
+        "text": "Are the pillows made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "cl_s1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "brown",
+        "text": "Is the closet brown?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "cl_s2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "light wood",
+        "text": "Is the closet made of light wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "cl_m1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "dark wood",
+        "text": "Is the closet body made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the closet handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "cl_m2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the closet body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the closet body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "doors",
+        "value": "beige",
+        "text": "Are the closet doors beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "doors",
+        "value": "wicker",
+        "text": "Are the closet doors made of wicker?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "cl_m3": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "doors",
+        "value": "gray",
+        "text": "Are the closet doors gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "doors",
+        "value": "painted wood",
+        "text": "Are the closet doors made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "handles",
+        "value": "black",
+        "text": "Are the closet handles black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the closet have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "legs",
+        "value": "black",
+        "text": "Are the closet legs black?",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "id": 8,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the closet legs made of metal?",
+        "depends_on": [
+          6
+        ]
+      }
+    ],
+    "cl_l1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the closet body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the closet body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "doors",
+        "value": "light green",
+        "text": "Are the closet doors light green?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "doors",
+        "value": "painted wood",
+        "text": "Are the closet doors made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "part",
+        "part": "drawers",
+        "value": "drawers",
+        "text": "Does the closet have drawers?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "drawers",
+        "value": "light green",
+        "text": "Are the closet drawers light green?",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "id": 8,
+        "type": "material",
+        "part": "drawers",
+        "value": "painted wood",
+        "text": "Are the closet drawers made of painted wood?",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "id": 9,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the closet handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 10,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 11,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the closet have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 12,
+        "type": "color",
+        "part": "legs",
+        "value": "gold",
+        "text": "Are the closet legs gold?",
+        "depends_on": [
+          11
+        ]
+      },
+      {
+        "id": 13,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the closet legs made of metal?",
+        "depends_on": [
+          11
+        ]
+      }
+    ],
+    "cl_l2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "dark wood",
+        "text": "Is the closet body made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "doors",
+        "value": "beige",
+        "text": "Are the closet doors beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "doors",
+        "value": "wicker",
+        "text": "Are the closet doors made of wicker?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "part",
+        "part": "drawers",
+        "value": "drawers",
+        "text": "Does the closet have drawers?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "drawers",
+        "value": "dark wood",
+        "text": "Are the closet drawers made of dark wood?",
+        "depends_on": [
+          5
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "handles",
+        "value": "light wood",
+        "text": "Are the closet handles made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the closet have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 9,
+        "type": "material",
+        "part": "legs",
+        "value": "dark wood",
+        "text": "Are the closet legs made of dark wood?",
+        "depends_on": [
+          8
+        ]
+      }
+    ],
+    "cl_c1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the closet body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the closet body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "doors",
+        "value": "dark blue",
+        "text": "Are the closet doors dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "doors",
+        "value": "painted wood",
+        "text": "Are the closet doors made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the closet handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "cl_f1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "dark wood",
+        "text": "Is the closet body made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the closet handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "cl_f2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the closet body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the closet body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "doors",
+        "value": "beige",
+        "text": "Are the closet doors beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "doors",
+        "value": "wicker",
+        "text": "Are the closet doors made of wicker?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_ns_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "light wood",
+        "text": "Is the nightstand body made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "drawer fronts",
+        "value": "beige",
+        "text": "Are the nightstand drawer fronts beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "drawer fronts",
+        "value": "wicker",
+        "text": "Are the nightstand drawer fronts made of wicker?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_ns_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "brown",
+        "text": "Is the nightstand body brown?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "wicker",
+        "text": "Is the nightstand body made of wicker?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "top",
+        "value": "light wood",
+        "text": "Is the nightstand top made of light wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_lp_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "white",
+        "text": "Is the lamp shade white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "stand",
+        "value": "light wood",
+        "text": "Is the lamp stand made of light wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_lp_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "beige",
+        "text": "Is the lamp shade beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "wicker",
+        "text": "Is the lamp shade made of wicker?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "white",
+        "text": "Is the lamp stand white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "ceramic",
+        "text": "Is the lamp stand made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "base",
+        "value": "white",
+        "text": "Is the lamp base white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "base",
+        "value": "ceramic",
+        "text": "Is the lamp base made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_bd_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "frame",
+        "value": "light wood",
+        "text": "Is the bed frame made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "headboard",
+        "value": "light wood",
+        "text": "Is the bed headboard made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "bedding",
+        "value": "beige",
+        "text": "Is the bedding beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_bd_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "frame",
+        "value": "light wood",
+        "text": "Is the bed frame made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "bedding",
+        "value": "light green",
+        "text": "Is the bedding light green?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "pillows",
+        "value": "white",
+        "text": "Are the pillows white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "pillows",
+        "value": "fabric",
+        "text": "Are the pillows made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_cl_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "light wood",
+        "text": "Is the closet body made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "doors",
+        "value": "beige",
+        "text": "Are the closet doors beige?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "doors",
+        "value": "wicker",
+        "text": "Are the closet doors made of wicker?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "ja_cl_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "light wood",
+        "text": "Is the closet body made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "doors",
+        "value": "brown",
+        "text": "Are the closet doors brown?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "doors",
+        "value": "wicker",
+        "text": "Are the closet doors made of wicker?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "in_ns_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "dark wood",
+        "text": "Is the nightstand body made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the nightstand have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "legs",
+        "value": "black",
+        "text": "Are the nightstand legs black?",
+        "depends_on": [
+          3
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the nightstand legs made of metal?",
+        "depends_on": [
+          3
+        ]
+      }
+    ],
+    "in_ns_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "light wood",
+        "text": "Is the nightstand body made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "top",
+        "value": "dark wood",
+        "text": "Is the nightstand top made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "handles",
+        "value": "black",
+        "text": "Are the nightstand handles black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "in_lp_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "gray",
+        "text": "Is the lamp shade gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "fabric",
+        "text": "Is the lamp shade made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "black",
+        "text": "Is the lamp stand black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "metal",
+        "text": "Is the lamp stand made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "base",
+        "value": "dark wood",
+        "text": "Is the lamp base made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "in_lp_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "stand",
+        "value": "black",
+        "text": "Is the lamp stand black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "stand",
+        "value": "metal",
+        "text": "Is the lamp stand made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "part",
+        "part": "arm",
+        "value": "arm",
+        "text": "Does the lamp have an arm?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "arm",
+        "value": "black",
+        "text": "Is the lamp arm black?",
+        "depends_on": [
+          4
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "arm",
+        "value": "metal",
+        "text": "Is the lamp arm made of metal?",
+        "depends_on": [
+          4
+        ]
+      }
+    ],
+    "in_bd_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "black",
+        "text": "Is the bed frame black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "metal",
+        "text": "Is the bed frame made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "bedding",
+        "value": "gray",
+        "text": "Is the bedding gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "in_bd_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "frame",
+        "value": "dark wood",
+        "text": "Is the bed frame made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "headboard",
+        "value": "dark wood",
+        "text": "Is the bed headboard made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "bedding",
+        "value": "gray",
+        "text": "Is the bedding gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "bedding",
+        "value": "fabric",
+        "text": "Is the bedding made of fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the bed have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "legs",
+        "value": "black",
+        "text": "Are the bed legs black?",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "id": 8,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the bed legs made of metal?",
+        "depends_on": [
+          6
+        ]
+      }
+    ],
+    "in_cl_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "dark wood",
+        "text": "Is the closet body made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "color",
+        "part": "handles",
+        "value": "black",
+        "text": "Are the closet handles black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "in_cl_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "material",
+        "part": "body",
+        "value": "light wood",
+        "text": "Is the closet body made of light wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "doors",
+        "value": "dark wood",
+        "text": "Are the closet doors made of dark wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the closet have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "legs",
+        "value": "black",
+        "text": "Are the closet legs black?",
+        "depends_on": [
+          4
+        ]
+      },
+      {
+        "id": 6,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the closet legs made of metal?",
+        "depends_on": [
+          4
+        ]
+      }
+    ],
+    "gl_ns_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the nightstand body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the nightstand body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the nightstand handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the nightstand have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "legs",
+        "value": "gold",
+        "text": "Are the nightstand legs gold?",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "id": 8,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the nightstand legs made of metal?",
+        "depends_on": [
+          6
+        ]
+      }
+    ],
+    "gl_ns_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "nightstand",
+        "text": "Is there a nightstand in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "gray",
+        "text": "Is the nightstand body gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the nightstand body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "drawer fronts",
+        "value": "white",
+        "text": "Are the nightstand drawer fronts white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "drawer fronts",
+        "value": "painted wood",
+        "text": "Are the nightstand drawer fronts made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the nightstand handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the nightstand handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "gl_lp_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "white",
+        "text": "Is the lamp shade white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "ceramic",
+        "text": "Is the lamp shade made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "gold",
+        "text": "Is the lamp stand gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "metal",
+        "text": "Is the lamp stand made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "gl_lp_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "lamp",
+        "text": "Is there a lamp in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "shade",
+        "value": "gray",
+        "text": "Is the lamp shade gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "shade",
+        "value": "ceramic",
+        "text": "Is the lamp shade made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "stand",
+        "value": "white",
+        "text": "Is the lamp stand white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "stand",
+        "value": "ceramic",
+        "text": "Is the lamp stand made of ceramic?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "base",
+        "value": "gold",
+        "text": "Is the lamp base gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "base",
+        "value": "metal",
+        "text": "Is the lamp base made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "gl_bd_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "dark blue",
+        "text": "Is the bed frame dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "velvet",
+        "text": "Is the bed frame made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "headboard",
+        "value": "dark blue",
+        "text": "Is the bed headboard dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "headboard",
+        "value": "velvet",
+        "text": "Is the bed headboard made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the bed have legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "legs",
+        "value": "gold",
+        "text": "Are the bed legs gold?",
+        "depends_on": [
+          6
+        ]
+      },
+      {
+        "id": 8,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the bed legs made of metal?",
+        "depends_on": [
+          6
+        ]
+      }
+    ],
+    "gl_bd_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "headboard",
+        "value": "gray",
+        "text": "Is the bed headboard gray?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "headboard",
+        "value": "velvet",
+        "text": "Is the bed headboard made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "bedding",
+        "value": "white",
+        "text": "Is the bedding white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "bedding",
+        "value": "velvet",
+        "text": "Is the bedding made of velvet?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "pillows",
+        "value": "gold",
+        "text": "Are the pillows gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "pillows",
+        "value": "velvet",
+        "text": "Are the pillows made of velvet?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "gl_cl_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "white",
+        "text": "Is the closet body white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the closet body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the closet handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "gl_cl_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "closet",
+        "text": "Is there a closet in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "body",
+        "value": "dark blue",
+        "text": "Is the closet body dark blue?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "body",
+        "value": "painted wood",
+        "text": "Is the closet body made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "color",
+        "part": "doors",
+        "value": "white",
+        "text": "Are the closet doors white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "doors",
+        "value": "painted wood",
+        "text": "Are the closet doors made of painted wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "type": "color",
+        "part": "handles",
+        "value": "gold",
+        "text": "Are the closet handles gold?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "material",
+        "part": "handles",
+        "value": "metal",
+        "text": "Are the closet handles made of metal?",
+        "depends_on": [
+          1
+        ]
+      }
+    ]
+  }
+}

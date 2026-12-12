@@ -1,0 +1,495 @@
+{
+  "_note": "DSG questions for the 9 round-1 model-comparison prompts (slurm/experiments/inputs/manifest_1024p.json), written by hand because those prompts predate the vocabulary. Same format as data/questions.json; the pilot's config.yaml points `check` to this file.",
+  "questions": {
+    "case_1": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "off-white",
+        "text": "Is the bed frame white or off-white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "wood",
+        "text": "Is the bed frame made of wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "detail",
+        "part": "bedding",
+        "value": "simple",
+        "text": "Is the bedding plain and simple, without bold patterns?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "case_2": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "off-white",
+        "text": "Is the bed frame white or off-white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "wood",
+        "text": "Is the bed frame made of wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "part",
+        "part": "headboard",
+        "value": "headboard",
+        "text": "Does the bed have a headboard?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "detail",
+        "part": "headboard",
+        "value": "fluted",
+        "text": "Does the headboard have vertical grooves (a fluted pattern)?",
+        "depends_on": [
+          4
+        ]
+      },
+      {
+        "id": 6,
+        "type": "detail",
+        "part": "frame",
+        "value": "low platform",
+        "text": "Is the bed low to the floor, like a low platform bed?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "bedding",
+        "value": "neutral",
+        "text": "Is the bedding a neutral color such as white, beige or gray?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "case_3": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "black",
+        "text": "Is the bed frame black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "wood",
+        "text": "Is the bed frame made of wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "part",
+        "part": "headboard",
+        "value": "headboard",
+        "text": "Does the bed have a headboard?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "detail",
+        "part": "headboard",
+        "value": "fluted",
+        "text": "Does the headboard have vertical grooves (a fluted pattern)?",
+        "depends_on": [
+          4
+        ]
+      },
+      {
+        "id": 6,
+        "type": "detail",
+        "part": "frame",
+        "value": "low platform",
+        "text": "Is the bed low to the floor, like a low platform bed?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "type": "color",
+        "part": "bedding",
+        "value": "neutral",
+        "text": "Is the bedding a neutral color such as white, beige or gray?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "case_4": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "bed",
+        "text": "Is there a bed in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "brown",
+        "text": "Is the bed frame brown?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "wood",
+        "text": "Is the bed frame made of wood?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "detail",
+        "part": "bedding",
+        "value": "simple",
+        "text": "Is the bedding plain and simple, without bold patterns?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "case_5": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "sofa",
+        "text": "Is there a sofa in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "upholstery",
+        "value": "off-white",
+        "text": "Is the sofa fabric white or off-white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "upholstery",
+        "value": "fabric",
+        "text": "Is the sofa covered in cloth fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "part",
+        "part": "frame",
+        "value": "metal frame",
+        "text": "Does the sofa have a visible metal frame?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "frame",
+        "value": "dark",
+        "text": "Is the sofa frame dark, such as black or dark gray?",
+        "depends_on": [
+          4
+        ]
+      },
+      {
+        "id": 6,
+        "type": "detail",
+        "part": "legs",
+        "value": "slim",
+        "text": "Does the sofa have slim legs?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "case_6": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "sofa",
+        "text": "Is there a sofa in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "upholstery",
+        "value": "black",
+        "text": "Is the sofa fabric black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "upholstery",
+        "value": "fabric",
+        "text": "Is the sofa covered in cloth fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "part",
+        "part": "legs",
+        "value": "legs",
+        "text": "Does the sofa have visible legs?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "material",
+        "part": "legs",
+        "value": "metal",
+        "text": "Are the sofa legs made of metal?",
+        "depends_on": [
+          4
+        ]
+      },
+      {
+        "id": 6,
+        "type": "detail",
+        "part": "legs",
+        "value": "slim",
+        "text": "Are the sofa legs slim?",
+        "depends_on": [
+          4
+        ]
+      }
+    ],
+    "case_7": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "sofa",
+        "text": "Is there a sofa in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "upholstery",
+        "value": "brown",
+        "text": "Is the sofa fabric brown?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "upholstery",
+        "value": "fabric",
+        "text": "Is the sofa covered in cloth fabric?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "part",
+        "part": "frame",
+        "value": "metal frame",
+        "text": "Does the sofa have a visible metal frame?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "color",
+        "part": "frame",
+        "value": "dark",
+        "text": "Is the sofa frame dark, such as black or dark gray?",
+        "depends_on": [
+          4
+        ]
+      },
+      {
+        "id": 6,
+        "type": "detail",
+        "part": "legs",
+        "value": "slim",
+        "text": "Does the sofa have slim legs?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "case_8": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "table",
+        "text": "Is there a table in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": "frame",
+        "value": "off-white",
+        "text": "Is the table frame white or off-white?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "metal",
+        "text": "Is the table frame made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "detail",
+        "part": "legs",
+        "value": "curved",
+        "text": "Does the table have curved legs?",
+        "depends_on": [
+          1
+        ]
+      }
+    ],
+    "case_9": [
+      {
+        "id": 1,
+        "type": "furniture",
+        "part": null,
+        "value": "table",
+        "text": "Is there a table in the image?",
+        "depends_on": []
+      },
+      {
+        "id": 2,
+        "type": "color",
+        "part": null,
+        "value": "black",
+        "text": "Is the table mainly black?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 3,
+        "type": "material",
+        "part": "frame",
+        "value": "metal",
+        "text": "Is the table frame made of metal?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 4,
+        "type": "detail",
+        "part": "surface",
+        "value": "polished",
+        "text": "Does the table have a shiny, polished surface?",
+        "depends_on": [
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "type": "detail",
+        "part": "legs",
+        "value": "curved",
+        "text": "Does the table have curved legs?",
+        "depends_on": [
+          1
+        ]
+      }
+    ]
+  }
+}

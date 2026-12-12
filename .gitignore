@@ -8,3 +8,6 @@ venv
 
 /slurm/outputs/logs/**
 !/slurm/outputs/logs/note.txt
+
+# autocheck and generation results (images, answers, scores)
+/outputs/

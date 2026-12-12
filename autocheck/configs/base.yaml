@@ -1,0 +1,29 @@
+# Settings shared by EVERY autocheck run.
+# Lock this file after the first official baseline run: if any value changes,
+# old and new scores can no longer be compared and every baseline must be re-run.
+
+generation:                 # used by autocheck/generate.py (image generation, not training)
+  model: diffusers/stable-diffusion-xl-1.0-inpainting-0.1
+  steps: 50                 # denoising steps per image
+  guidance: 7.5             # how strictly the image follows the prompt
+  strength: 1.0             # 1.0 = redraw the whole mask (0.99 kept the old furniture colors in round 1)
+  negative_prompt: "bad anatomy, deformed, ugly, blurry"
+  seeds: [42, 123, 2024]    # same seeds as the regen round; --quick uses only the first one
+
+data:
+  prompt_set: autocheck/data/test_set.json
+  holdout_set: autocheck/data/holdout_set.json
+  questions: autocheck/data/questions.json
+  holdout_questions: autocheck/data/holdout_questions.json
+  rooms_dir: datasets/testing/rooms        # DVC: dvc pull datasets/testing.dvc
+  rooms_bbox: datasets/testing/rooms.json  # room file name -> [x1, y1, x2, y2]
+
+dsg:                        # used by autocheck/dsg/run.py
+  backend: ollama           # ollama (local Qwen) | fake (tests only)
+  model: qwen2.5vl:7b       # check the exact tag with `ollama list`
+  ollama_host: http://localhost:11434
+  temperature: 0            # same answer every time for the same image and question
+  crop_margin: 0.15         # extra space around the bbox, as a fraction of the bbox size
+  min_crop_size: 256        # small crops are enlarged to at least this many pixels per side
+
+outputs_dir: outputs/autocheck

@@ -162,6 +162,19 @@
       register: requirements_install
       changed_when: "'Installed' in requirements_install.stdout or 'Uninstalled' in requirements_install.stdout"
 
+    - name: Install autocheck Python requirements
+      ansible.builtin.command:
+        argv:
+          - "{{ uv_bin }}"
+          - pip
+          - install
+          - --python
+          - "{{ project_path }}/{{ repo_name }}/venv/bin/python"
+          - --requirements
+          - "{{ project_path }}/{{ repo_name }}/autocheck/requirements.txt"
+      register: autocheck_requirements_install
+      changed_when: "'Installed' in autocheck_requirements_install.stdout or 'Uninstalled' in autocheck_requirements_install.stdout"
+
     - name: Add Google Client ID and Secret to DVC config
       ansible.builtin.command:
         argv:

@@ -1,0 +1,148 @@
+---
+# Run autocheck for one run on the server's GPU.
+#   autocheck_run      run name = autocheck/configs/runs/<name>.yaml   (required)
+#   autocheck_step     both (generate, then check when it succeeds) | generate | check
+#   autocheck_quick    true = first seed only (generate)
+#   autocheck_holdout  true = holdout prompts / holdout folder
+#   list_autocheck_runs  true = only print the run files (used by sozo_ctl)
+# On Slurm: jobs go through ansible/hooks/run_with_notify.sh (Discord notifications); "both" submits
+# the check job with --dependency=afterok:<generate job>. Without Slurm: runs in the background with nohup.
+- name: Run autocheck on the server
+  hosts: server
+  gather_facts: true
+
+  vars:
+    repo_dir: "{{ project_path }}/{{ repo_name }}"
+    autocheck_step: both
+    autocheck_quick: false
+    autocheck_holdout: false
+
+  tasks:
+    - name: Find the run files
+      ansible.builtin.find:
+        paths: "{{ repo_dir }}/autocheck/configs/runs"
+        patterns: ["*.yaml"]
+        file_type: file
+      register: run_files
+      when: list_autocheck_runs | default(false) | bool
+
+    - name: Print the run names
+      ansible.builtin.debug:
+        msg: "SOZO_AUTOCHECK_RUNS_B64={{ run_files.files | map(attribute='path') | map('basename') | map('regex_replace', '\\.yaml$', '') | list | to_json | b64encode }}"
+      when: list_autocheck_runs | default(false) | bool
+
+    - name: Stop here when only listing runs
+      ansible.builtin.meta: end_host
+      when: list_autocheck_runs | default(false) | bool
+
+    - name: Check the settings
+      ansible.builtin.assert:
+        that:
+          - autocheck_run is defined
+          - autocheck_run is match('^[A-Za-z0-9_.-]+$')
+          - autocheck_step in ['both', 'generate', 'check']
+        fail_msg: "Set autocheck_run (letters, digits, _ . -) and autocheck_step (both | generate | check)."
+        quiet: true
+
+    - name: Check that the run file exists on the server
+      ansible.builtin.stat:
+        path: "{{ repo_dir }}/autocheck/configs/runs/{{ autocheck_run }}.yaml"
+      register: run_file
+
+    - name: Fail if the run file is missing
+      ansible.builtin.fail:
+        msg: "autocheck/configs/runs/{{ autocheck_run }}.yaml is not on the server. Push it, then run 'code'."
+      when: not run_file.stat.exists
+
+    - name: Create the log folder (Slurm needs it before the job starts)
+      ansible.builtin.file:
+        path: "{{ repo_dir }}/outputs/logs"
+        state: directory
+        mode: "0755"
+
+    - name: Check whether this server has Slurm
+      ansible.builtin.shell: command -v sbatch
+      args:
+        executable: /bin/bash
+      register: sbatch_check
+      changed_when: false
+      failed_when: false
+
+    - name: Set the job environment
+      ansible.builtin.set_fact:
+        autocheck_env:
+          AUTOCHECK_RUN: "{{ autocheck_run }}"
+          AUTOCHECK_QUICK: "{{ '1' if autocheck_quick | bool else '0' }}"
+          AUTOCHECK_HOLDOUT: "{{ '1' if autocheck_holdout | bool else '0' }}"
+          PROJECT_ROOT: "{{ repo_dir }}"
+        has_slurm: "{{ sbatch_check.rc == 0 }}"
+        do_generate: "{{ autocheck_step in ['both', 'generate'] }}"
+        do_check: "{{ autocheck_step in ['both', 'check'] }}"
+
+    # ------------------------------------------------------------- Slurm
+    - name: Submit the generate job
+      ansible.builtin.command:
+        argv:
+          - bash
+          - "{{ repo_dir }}/ansible/hooks/run_with_notify.sh"
+          - "{{ repo_dir }}/slurm/autocheck/job_generate.sbatch"
+      args:
+        chdir: "{{ repo_dir }}"
+      environment: "{{ autocheck_env }}"
+      register: generate_submit
+      when: has_slurm | bool and do_generate | bool
+
+    - name: Read the generate job ID
+      ansible.builtin.set_fact:
+        generate_job_id: "{{ generate_submit.stdout | regex_search('Submitted Slurm job ([0-9]+)', '\\1') | first }}"
+      when: has_slurm | bool and do_generate | bool
+
+    - name: Submit the check job (waits for generate when both)
+      ansible.builtin.command:
+        argv: >-
+          {{ ['bash', repo_dir ~ '/ansible/hooks/run_with_notify.sh', repo_dir ~ '/slurm/autocheck/job_check.sbatch']
+             + (['--dependency=afterok:' ~ generate_job_id] if do_generate | bool else []) }}
+      args:
+        chdir: "{{ repo_dir }}"
+      environment: "{{ autocheck_env }}"
+      register: check_submit
+      when: has_slurm | bool and do_check | bool
+
+    - name: Read the check job ID
+      ansible.builtin.set_fact:
+        check_job_id: "{{ check_submit.stdout | regex_search('Submitted Slurm job ([0-9]+)', '\\1') | first }}"
+      when: has_slurm | bool and do_check | bool
+
+    # ------------------------------------------------------------- no Slurm
+    - name: Start the steps in the background (no Slurm on this server)
+      ansible.builtin.shell: |
+        set -euo pipefail
+        log="outputs/logs/autocheck_${AUTOCHECK_RUN}_$(date +%Y%m%d_%H%M%S).log"
+        steps=""
+        if [[ "$DO_GENERATE" == "1" ]]; then
+          steps="$steps bash ansible/hooks/run_with_notify.sh slurm/autocheck/job_generate.sbatch &&"
+        fi
+        if [[ "$DO_CHECK" == "1" ]]; then
+          steps="$steps bash ansible/hooks/run_with_notify.sh slurm/autocheck/job_check.sbatch &&"
+        fi
+        setsid nohup bash -c "${steps} true" > "$log" 2>&1 < /dev/null &
+        echo "Started in the background, pid $!, log $log"
+      args:
+        chdir: "{{ repo_dir }}"
+        executable: /bin/bash
+      environment: "{{ autocheck_env | combine({'DO_GENERATE': '1' if do_generate | bool else '0',
+                                                'DO_CHECK': '1' if do_check | bool else '0'}) }}"
+      register: background_start
+      when: not (has_slurm | bool)
+
+    - name: Show what was started
+      ansible.builtin.debug:
+        msg: >-
+          {{ (['Slurm: generate job ' ~ generate_job_id] if has_slurm | bool and do_generate | bool else [])
+             + (['Slurm: check job ' ~ check_job_id
+                 ~ (' (starts after ' ~ generate_job_id ~ ' succeeds)' if do_generate | bool else '')]
+                if has_slurm | bool and do_check | bool else [])
+             + ([background_start.stdout] if not (has_slurm | bool) else [])
+             + ['Logs: ' ~ repo_dir ~ '/outputs/logs/   Results: ' ~ repo_dir ~ '/outputs/autocheck/'
+                ~ autocheck_run ~ ('_holdout' if autocheck_holdout | bool else '') ~ '/',
+                'Watch with: squeue -u $USER   When done: sozo_ctl -> autocheck-fetch'] }}

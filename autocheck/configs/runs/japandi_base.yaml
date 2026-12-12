@@ -1,0 +1,6 @@
+# Baseline for the Japandi style: SDXL inpainting with NO adapter.
+# Every Japandi LoRA run is compared against this one.
+name: japandi_base
+style: japandi          # added in front of every prompt: "japandi, <prompt>"
+adapter: none           # none = baseline
+lora_scale: 1.0

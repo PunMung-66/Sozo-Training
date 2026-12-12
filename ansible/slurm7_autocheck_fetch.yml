@@ -1,0 +1,83 @@
+---
+# Download one run's results from the server into outputs/autocheck/<run>/ on this computer.
+#   autocheck_run            run name (required)
+#   autocheck_holdout        true = the <run>_holdout folder
+#   autocheck_fetch_images   true = also the full generated images (~190 MB per run; needed for
+#                            the review page's "full image" link and for SSIM / LPIPS)
+- name: Fetch autocheck results
+  hosts: server
+  gather_facts: true
+
+  vars:
+    repo_dir: "{{ project_path }}/{{ repo_name }}"
+    autocheck_holdout: false
+    autocheck_fetch_images: false
+    local_outputs: "{{ playbook_dir }}/../outputs/autocheck"
+
+  tasks:
+    - name: Check the settings
+      ansible.builtin.assert:
+        that:
+          - autocheck_run is defined
+          - autocheck_run is match('^[A-Za-z0-9_.-]+$')
+        fail_msg: "Set autocheck_run (letters, digits, _ . -)."
+        quiet: true
+
+    - name: Set the folder names
+      ansible.builtin.set_fact:
+        run_folder: "{{ autocheck_run }}{{ '_holdout' if autocheck_holdout | bool else '' }}"
+        archive: "/tmp/sozo_autocheck_{{ ansible_facts['date_time']['epoch'] }}_{{ autocheck_run }}.tar.gz"
+
+    - name: Check that the run folder exists on the server
+      ansible.builtin.stat:
+        path: "{{ repo_dir }}/outputs/autocheck/{{ run_folder }}"
+      register: remote_run
+
+    - name: Fail if there are no results yet
+      ansible.builtin.fail:
+        msg: "outputs/autocheck/{{ run_folder }} is not on the server yet. Is the job finished? (squeue -u $USER)"
+      when: not remote_run.stat.exists
+
+    - name: Pack the results on the server
+      ansible.builtin.command:
+        argv: >-
+          {{ ['tar', '-czf', archive, '-C', repo_dir ~ '/outputs/autocheck']
+             + ([] if autocheck_fetch_images | bool else ['--exclude=' ~ run_folder ~ '/images'])
+             + [run_folder] }}
+      changed_when: false
+
+    - name: Make sure outputs/autocheck exists on this computer
+      ansible.builtin.file:
+        path: "{{ local_outputs }}"
+        state: directory
+        mode: "0755"
+      delegate_to: localhost
+
+    - name: Download the archive
+      ansible.builtin.fetch:
+        src: "{{ archive }}"
+        dest: "{{ local_outputs }}/"
+        flat: true
+
+    - name: Remove the archive on the server
+      ansible.builtin.file:
+        path: "{{ archive }}"
+        state: absent
+
+    - name: Unpack into outputs/autocheck on this computer
+      ansible.builtin.unarchive:
+        src: "{{ local_outputs }}/{{ archive | basename }}"
+        dest: "{{ local_outputs }}/"
+      delegate_to: localhost
+
+    - name: Remove the local archive
+      ansible.builtin.file:
+        path: "{{ local_outputs }}/{{ archive | basename }}"
+        state: absent
+      delegate_to: localhost
+
+    - name: Show where the results are
+      ansible.builtin.debug:
+        msg:
+          - "Results: outputs/autocheck/{{ run_folder }}/ (images {{ 'included' if autocheck_fetch_images | bool else 'not included' }})"
+          - "Open outputs/autocheck/{{ run_folder }}/review.html, or: python -m autocheck report {{ autocheck_run }}{{ ' --holdout' if autocheck_holdout | bool else '' }}"

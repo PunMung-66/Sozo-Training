@@ -25,7 +25,15 @@ hook() {
     [[ -f "$f" ]] && bash "$f" || true
 }
 
-if grep -Eq '^[[:space:]]*#SBATCH([[:space:]]|$)' "$JOB_FILE"; then
+HAS_SBATCH_LINES=0
+grep -Eq '^[[:space:]]*#SBATCH([[:space:]]|$)' "$JOB_FILE" && HAS_SBATCH_LINES=1
+if [[ "$HAS_SBATCH_LINES" == "1" ]] && ! command -v sbatch >/dev/null 2>&1; then
+    # a machine without Slurm (e.g. a plain GPU server): run the job directly with bash
+    echo "sbatch not found on $(hostname): running $JOB_FILE with bash" >&2
+    HAS_SBATCH_LINES=0
+fi
+
+if [[ "$HAS_SBATCH_LINES" == "1" ]]; then
     WRAPPER_DIR="${HOME}/.cache/sozo-training/slurm-notify"
     mkdir -p "$WRAPPER_DIR"
     chmod 700 "$WRAPPER_DIR"

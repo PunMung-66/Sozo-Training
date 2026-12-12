@@ -1,0 +1,865 @@
+[
+  {
+    "prompt_id": "h_ns_s1",
+    "style": "all",
+    "furniture": "nightstand",
+    "prompt": "dark wood nightstand",
+    "length": "short",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "dark wood"
+      }
+    ],
+    "room": "nightstand_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ns_m1",
+    "style": "all",
+    "furniture": "nightstand",
+    "prompt": "nightstand, gray painted wood body, black metal handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": "gray",
+        "material": "painted wood"
+      },
+      {
+        "part": "handles",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "nightstand_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ns_l1",
+    "style": "all",
+    "furniture": "nightstand",
+    "prompt": "nightstand, dark wood body, dark wood top, beige wicker drawer fronts, black metal handles, black metal legs",
+    "length": "long",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "top",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "drawer fronts",
+        "color": "beige",
+        "material": "wicker"
+      },
+      {
+        "part": "handles",
+        "color": "black",
+        "material": "metal"
+      },
+      {
+        "part": "legs",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "nightstand_room3.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ns_c1",
+    "style": "all",
+    "furniture": "nightstand",
+    "prompt": "nightstand, black painted wood body, white painted wood drawer fronts, gold metal handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "contrast",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": "black",
+        "material": "painted wood"
+      },
+      {
+        "part": "drawer fronts",
+        "color": "white",
+        "material": "painted wood"
+      },
+      {
+        "part": "handles",
+        "color": "gold",
+        "material": "metal"
+      }
+    ],
+    "room": "nightstand_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ns_f1",
+    "style": "all",
+    "furniture": "nightstand",
+    "prompt": "a gray painted wood nightstand with black metal handles",
+    "length": "medium",
+    "format": "free",
+    "case": "normal",
+    "pair_id": "h_ns_m1",
+    "attributes": [
+      {
+        "part": "body",
+        "color": "gray",
+        "material": "painted wood"
+      },
+      {
+        "part": "handles",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "nightstand_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_lp_s1",
+    "style": "all",
+    "furniture": "lamp",
+    "prompt": "gold lamp",
+    "length": "short",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "stand",
+        "color": "gold",
+        "material": null
+      }
+    ],
+    "room": "lamp_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_lp_m1",
+    "style": "all",
+    "furniture": "lamp",
+    "prompt": "lamp, white wicker shade, black metal stand",
+    "length": "medium",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "shade",
+        "color": "white",
+        "material": "wicker"
+      },
+      {
+        "part": "stand",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "lamp_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_lp_l1",
+    "style": "all",
+    "furniture": "lamp",
+    "prompt": "lamp, beige fabric shade, light wood stand, dark wood base, light wood arm",
+    "length": "long",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "shade",
+        "color": "beige",
+        "material": "fabric"
+      },
+      {
+        "part": "stand",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "base",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "arm",
+        "color": null,
+        "material": "light wood"
+      }
+    ],
+    "room": "lamp_room3.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_lp_c1",
+    "style": "all",
+    "furniture": "lamp",
+    "prompt": "lamp, black fabric shade, white ceramic stand, white ceramic base",
+    "length": "medium",
+    "format": "tag",
+    "case": "contrast",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "shade",
+        "color": "black",
+        "material": "fabric"
+      },
+      {
+        "part": "stand",
+        "color": "white",
+        "material": "ceramic"
+      },
+      {
+        "part": "base",
+        "color": "white",
+        "material": "ceramic"
+      }
+    ],
+    "room": "lamp_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_lp_f1",
+    "style": "all",
+    "furniture": "lamp",
+    "prompt": "a black metal lamp with a white wicker shade",
+    "length": "medium",
+    "format": "free",
+    "case": "normal",
+    "pair_id": "h_lp_m1",
+    "attributes": [
+      {
+        "part": "shade",
+        "color": "white",
+        "material": "wicker"
+      },
+      {
+        "part": "stand",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "lamp_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_bd_s1",
+    "style": "all",
+    "furniture": "bed",
+    "prompt": "beige bed",
+    "length": "short",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "frame",
+        "color": "beige",
+        "material": null
+      }
+    ],
+    "room": "bed_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_bd_m1",
+    "style": "all",
+    "furniture": "bed",
+    "prompt": "bed, white painted wood frame, light green fabric bedding",
+    "length": "medium",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "frame",
+        "color": "white",
+        "material": "painted wood"
+      },
+      {
+        "part": "bedding",
+        "color": "light green",
+        "material": "fabric"
+      }
+    ],
+    "room": "bed_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_bd_l1",
+    "style": "all",
+    "furniture": "bed",
+    "prompt": "bed, dark wood frame, dark wood headboard, beige fabric bedding, dark blue velvet pillows, black metal legs",
+    "length": "long",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "frame",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "headboard",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "bedding",
+        "color": "beige",
+        "material": "fabric"
+      },
+      {
+        "part": "pillows",
+        "color": "dark blue",
+        "material": "velvet"
+      },
+      {
+        "part": "legs",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "bed_room3.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_bd_c1",
+    "style": "all",
+    "furniture": "bed",
+    "prompt": "bed, black metal frame, white fabric bedding, white fabric pillows",
+    "length": "medium",
+    "format": "tag",
+    "case": "contrast",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "frame",
+        "color": "black",
+        "material": "metal"
+      },
+      {
+        "part": "bedding",
+        "color": "white",
+        "material": "fabric"
+      },
+      {
+        "part": "pillows",
+        "color": "white",
+        "material": "fabric"
+      }
+    ],
+    "room": "bed_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_bd_f1",
+    "style": "all",
+    "furniture": "bed",
+    "prompt": "a white painted wood bed with light green fabric bedding",
+    "length": "medium",
+    "format": "free",
+    "case": "normal",
+    "pair_id": "h_bd_m1",
+    "attributes": [
+      {
+        "part": "frame",
+        "color": "white",
+        "material": "painted wood"
+      },
+      {
+        "part": "bedding",
+        "color": "light green",
+        "material": "fabric"
+      }
+    ],
+    "room": "bed_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_cl_s1",
+    "style": "all",
+    "furniture": "closet",
+    "prompt": "black closet",
+    "length": "short",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": "black",
+        "material": null
+      }
+    ],
+    "room": "closet_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_cl_m1",
+    "style": "all",
+    "furniture": "closet",
+    "prompt": "closet, light wood body, white wicker doors",
+    "length": "medium",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "doors",
+        "color": "white",
+        "material": "wicker"
+      }
+    ],
+    "room": "closet_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_cl_l1",
+    "style": "all",
+    "furniture": "closet",
+    "prompt": "closet, white painted wood body, white painted wood doors, light wood drawers, gold metal handles, gold metal legs",
+    "length": "long",
+    "format": "tag",
+    "case": "normal",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": "white",
+        "material": "painted wood"
+      },
+      {
+        "part": "doors",
+        "color": "white",
+        "material": "painted wood"
+      },
+      {
+        "part": "drawers",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "handles",
+        "color": "gold",
+        "material": "metal"
+      },
+      {
+        "part": "legs",
+        "color": "gold",
+        "material": "metal"
+      }
+    ],
+    "room": "closet_room3.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_cl_c1",
+    "style": "all",
+    "furniture": "closet",
+    "prompt": "closet, black painted wood body, white painted wood doors, gold metal handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "contrast",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": "black",
+        "material": "painted wood"
+      },
+      {
+        "part": "doors",
+        "color": "white",
+        "material": "painted wood"
+      },
+      {
+        "part": "handles",
+        "color": "gold",
+        "material": "metal"
+      }
+    ],
+    "room": "closet_room1.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_cl_f1",
+    "style": "all",
+    "furniture": "closet",
+    "prompt": "a light wood closet with white wicker doors",
+    "length": "medium",
+    "format": "free",
+    "case": "normal",
+    "pair_id": "h_cl_m1",
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "doors",
+        "color": "white",
+        "material": "wicker"
+      }
+    ],
+    "room": "closet_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ja_ns_1",
+    "style": "japandi",
+    "furniture": "nightstand",
+    "prompt": "nightstand, light wood body, light wood handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "handles",
+        "color": null,
+        "material": "light wood"
+      }
+    ],
+    "room": "nightstand_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ja_lp_1",
+    "style": "japandi",
+    "furniture": "lamp",
+    "prompt": "lamp, beige fabric shade, brown ceramic stand",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "shade",
+        "color": "beige",
+        "material": "fabric"
+      },
+      {
+        "part": "stand",
+        "color": "brown",
+        "material": "ceramic"
+      }
+    ],
+    "room": "lamp_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ja_bd_1",
+    "style": "japandi",
+    "furniture": "bed",
+    "prompt": "bed, light wood frame, beige wicker headboard, white fabric bedding",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "frame",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "headboard",
+        "color": "beige",
+        "material": "wicker"
+      },
+      {
+        "part": "bedding",
+        "color": "white",
+        "material": "fabric"
+      }
+    ],
+    "room": "bed_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_ja_cl_1",
+    "style": "japandi",
+    "furniture": "closet",
+    "prompt": "closet, light wood body, white wicker doors, light wood handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "doors",
+        "color": "white",
+        "material": "wicker"
+      },
+      {
+        "part": "handles",
+        "color": null,
+        "material": "light wood"
+      }
+    ],
+    "room": "closet_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_in_ns_1",
+    "style": "industrial",
+    "furniture": "nightstand",
+    "prompt": "nightstand, dark wood body, black metal handles, black metal legs",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "handles",
+        "color": "black",
+        "material": "metal"
+      },
+      {
+        "part": "legs",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "nightstand_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_in_lp_1",
+    "style": "industrial",
+    "furniture": "lamp",
+    "prompt": "lamp, black fabric shade, light wood stand, black metal base",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "shade",
+        "color": "black",
+        "material": "fabric"
+      },
+      {
+        "part": "stand",
+        "color": null,
+        "material": "light wood"
+      },
+      {
+        "part": "base",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "lamp_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_in_bd_1",
+    "style": "industrial",
+    "furniture": "bed",
+    "prompt": "bed, black metal frame, dark wood headboard",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "frame",
+        "color": "black",
+        "material": "metal"
+      },
+      {
+        "part": "headboard",
+        "color": null,
+        "material": "dark wood"
+      }
+    ],
+    "room": "bed_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_in_cl_1",
+    "style": "industrial",
+    "furniture": "closet",
+    "prompt": "closet, dark wood body, dark wood doors, black metal handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "doors",
+        "color": null,
+        "material": "dark wood"
+      },
+      {
+        "part": "handles",
+        "color": "black",
+        "material": "metal"
+      }
+    ],
+    "room": "closet_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_gl_ns_1",
+    "style": "glam",
+    "furniture": "nightstand",
+    "prompt": "nightstand, dark blue painted wood body, gold metal handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": "dark blue",
+        "material": "painted wood"
+      },
+      {
+        "part": "handles",
+        "color": "gold",
+        "material": "metal"
+      }
+    ],
+    "room": "nightstand_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_gl_lp_1",
+    "style": "glam",
+    "furniture": "lamp",
+    "prompt": "lamp, white fabric shade, gold metal stand, white ceramic base",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "shade",
+        "color": "white",
+        "material": "fabric"
+      },
+      {
+        "part": "stand",
+        "color": "gold",
+        "material": "metal"
+      },
+      {
+        "part": "base",
+        "color": "white",
+        "material": "ceramic"
+      }
+    ],
+    "room": "lamp_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_gl_bd_1",
+    "style": "glam",
+    "furniture": "bed",
+    "prompt": "bed, gray velvet frame, gray velvet headboard, white velvet pillows",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "frame",
+        "color": "gray",
+        "material": "velvet"
+      },
+      {
+        "part": "headboard",
+        "color": "gray",
+        "material": "velvet"
+      },
+      {
+        "part": "pillows",
+        "color": "white",
+        "material": "velvet"
+      }
+    ],
+    "room": "bed_room2.png",
+    "bbox": null
+  },
+  {
+    "prompt_id": "h_gl_cl_1",
+    "style": "glam",
+    "furniture": "closet",
+    "prompt": "closet, gray painted wood body, gray painted wood doors, gold metal handles",
+    "length": "medium",
+    "format": "tag",
+    "case": "style_common",
+    "pair_id": null,
+    "attributes": [
+      {
+        "part": "body",
+        "color": "gray",
+        "material": "painted wood"
+      },
+      {
+        "part": "doors",
+        "color": "gray",
+        "material": "painted wood"
+      },
+      {
+        "part": "handles",
+        "color": "gold",
+        "material": "metal"
+      }
+    ],
+    "room": "closet_room2.png",
+    "bbox": null
+  }
+]

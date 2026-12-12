@@ -1,0 +1,5 @@
+# Example LoRA run. To test a new adapter: copy this file, change `name` and `adapter`.
+name: japandi_run01
+style: japandi
+adapter: adapters/japandi/run01.safetensors   # tracked with DVC (dvc pull adapters.dvc)
+lora_scale: 1.0

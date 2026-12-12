@@ -1,0 +1,6 @@
+# Extra packages for autocheck (installed on top of experiments/requirement.txt)
+pyyaml>=6.0
+pillow>=9.0.0
+ollama>=0.4        # Python client for a local Ollama server (DSG with Qwen2.5-VL)
+peft>=0.13        # LoRA adapters in diffusers (generate.py)
+pytest>=8.0        # unit tests: python -m pytest autocheck/unit_tests

@@ -32,7 +32,18 @@ ACTIONS = [
     ("code",    "slurm2_fetch_code.yml",    "Fetch / update code (git, choose branch)"),
     ("dataset", "slurm3_fetch_dataset.yml", "Fetch dataset (dvc pull)"),
     ("submit",  "slurm4_submit_job.yml",    "Run a Slurm job or shell script"),
+    ("autocheck-setup", "slurm5_autocheck_setup.yml", "Install Ollama + Qwen for autocheck (once per server)"),
+    ("autocheck",       "slurm6_autocheck_run.yml",   "Generate and/or check an autocheck run on the GPU"),
+    ("autocheck-fetch", "slurm7_autocheck_fetch.yml", "Download an autocheck run's results to this computer"),
 ]
+
+AUTOCHECK_STEPS = [
+    ("both",     "generate -> check   (check starts when generate succeeds)"),
+    ("generate", "generate only       (SDXL + adapter -> images)"),
+    ("check",    "check only          (Qwen -> answers, scores, review page)"),
+]
+TYPE_RUN_NAME = "__type__"
+RUN_NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 
 def load_servers(group="server"):
@@ -105,24 +116,100 @@ def scan_job_files(server):
         details = "\n".join(part for part in (out.stdout, out.stderr) if part)
         sys.exit(f"Could not scan for Slurm job files:\n{details}")
 
-    match = re.search(r"SOZO_JOB_FILES_B64=([A-Za-z0-9+/=]+)", out.stdout)
-    if not match:
-        sys.exit("Ansible scan completed but returned no Slurm job file list.")
-    try:
-        payload = base64.b64decode(match.group(1), validate=True).decode()
-        paths = json.loads(payload)
-    except (binascii.Error, UnicodeDecodeError, json.JSONDecodeError) as exc:
-        sys.exit(f"Could not read scanned Slurm job files: {exc}")
-    if not isinstance(paths, list) or not all(isinstance(path, str) for path in paths):
-        sys.exit("Ansible returned an invalid list of Slurm job files.")
+    paths = decode_marker(out.stdout, "SOZO_JOB_FILES_B64")
+    if paths is None:
+        sys.exit("Ansible scan completed but returned no valid Slurm job file list.")
     return sorted(paths)
 
 
-def run_playbook(server, key, playbook, repo_branch=None, job_file=None):
+def decode_marker(stdout, marker):
+    """Read a base64 JSON list printed by a playbook as MARKER=<base64>."""
+    match = re.search(rf"{marker}=([A-Za-z0-9+/=]+)", stdout)
+    if not match:
+        return None
+    try:
+        value = json.loads(base64.b64decode(match.group(1), validate=True).decode())
+    except (binascii.Error, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    return value if isinstance(value, list) and all(isinstance(v, str) for v in value) else None
+
+
+def scan_autocheck_runs(server):
+    """Run names from autocheck/configs/runs/ on the server ([] when the scan fails)."""
+    cmd = [
+        "ansible-playbook", "-i", INVENTORY, "./slurm6_autocheck_run.yml",
+        "--limit", server,
+        "--extra-vars", json.dumps({"list_autocheck_runs": True}),
+    ]
+    out = subprocess.run(cmd, capture_output=True, text=True)
+    runs = decode_marker(out.stdout, "SOZO_AUTOCHECK_RUNS_B64") if out.returncode == 0 else None
+    return sorted(runs or [])
+
+
+def ask_run_name(server, picked_keys):
+    """Choose a run from the server's run files, or type one (e.g. a file you are about to push)."""
+    print("Scanning the remote project for autocheck runs...")
+    runs = scan_autocheck_runs(server)
+    if "code" in picked_keys:
+        print("Note: 'code' runs first, so a run file you just pushed may not be listed yet; type it instead.")
+    choices = [questionary.Choice(r, value=r) for r in runs]
+    choices.append(questionary.Choice("type a run name...", value=TYPE_RUN_NAME))
+    run = questionary.select("Select autocheck run:", choices=choices).ask()
+    if run == TYPE_RUN_NAME:
+        run = questionary.text(
+            "Run name (file name in autocheck/configs/runs/, without .yaml):",
+            validate=lambda t: bool(RUN_NAME_RE.match(t)) or "letters, digits, _ . - only",
+        ).ask()
+    return run
+
+
+def ask_autocheck_options(server, picked_keys):
+    """Questions for the autocheck actions. Returns {action key: extra vars} or None when cancelled."""
+    run = ask_run_name(server, picked_keys)
+    if not run:
+        return None
+    result = {}
+    if "autocheck" in picked_keys:
+        step = questionary.select(
+            "Select autocheck step:",
+            choices=[questionary.Choice(f"{k:9} {d}", value=k) for k, d in AUTOCHECK_STEPS],
+        ).ask()
+        if step is None:
+            return None
+        options = questionary.checkbox(
+            "Options (space = toggle, enter = confirm):",
+            choices=[
+                questionary.Choice("quick    first seed only (48 images instead of 144)", value="quick"),
+                questionary.Choice("holdout  holdout prompts (once, with the final adapter)", value="holdout"),
+            ],
+        ).ask()
+        if options is None:
+            return None
+        result["autocheck"] = {"autocheck_run": run, "autocheck_step": step,
+                               "autocheck_quick": "quick" in options, "autocheck_holdout": "holdout" in options}
+    if "autocheck-fetch" in picked_keys:
+        if "autocheck" in picked_keys:
+            print("Note: fetch runs right after submitting, so it only gets results that already exist on the server.")
+        options = questionary.checkbox(
+            "Fetch options (space = toggle, enter = confirm):",
+            choices=[
+                questionary.Choice("holdout  the run's holdout folder", value="holdout"),
+                questionary.Choice("images   also the full images (~190 MB; for the 'full image' link and SSIM/LPIPS)",
+                                   value="images"),
+            ],
+        ).ask()
+        if options is None:
+            return None
+        result["autocheck-fetch"] = {"autocheck_run": run, "autocheck_holdout": "holdout" in options,
+                                     "autocheck_fetch_images": "images" in options}
+    return result
+
+
+def run_playbook(server, key, playbook, repo_branch=None, job_file=None, extra=None):
     """Run one playbook, stream output, save log named by its sha256. Returns exit code."""
     LOG_DIR.mkdir(exist_ok=True)
     cmd = ["ansible-playbook", "-i", INVENTORY, f"./{playbook}", "--limit", server]
-    extra_vars = {}
+    extra_vars = dict(extra or {})
     if repo_branch is not None:
         extra_vars["repo_branch"] = repo_branch
     if job_file is not None:
@@ -201,9 +288,25 @@ def run_menu():
             print("Cancelled.")
             return
 
+    autocheck_vars = {}
+    picked_keys = [key for key, _ in picked]
+    if any(key in ("autocheck", "autocheck-fetch") for key in picked_keys):
+        autocheck_vars = ask_autocheck_options(server, picked_keys)
+        if autocheck_vars is None:
+            print("Cancelled.")
+            return
+
     summary = " -> ".join(k for k, _ in picked)
     if job_file:
         summary += f" ({job_file.rsplit('/', 1)[-1]})"
+    if autocheck_vars:
+        v = next(iter(autocheck_vars.values()))
+        details = [v["autocheck_run"]]
+        if "autocheck" in autocheck_vars:
+            a = autocheck_vars["autocheck"]
+            details.append(a["autocheck_step"])
+            details += [name for name in ("quick", "holdout") if a[f"autocheck_{name}"]]
+        summary += f" ({', '.join(details)})"
     branch_summary = f" using branch '{repo_branch}'" if repo_branch else ""
     if not questionary.confirm(
         f"Run [{summary}] on {server}{branch_summary}?", default=False
@@ -214,7 +317,8 @@ def run_menu():
     for key, pb in picked:          # keeps workflow order, stops on first failure
         branch = repo_branch if key in ("setup", "code") else None
         selected_job = job_file if key == "submit" else None
-        if run_playbook(server, key, pb, repo_branch=branch, job_file=selected_job) != 0:
+        if run_playbook(server, key, pb, repo_branch=branch, job_file=selected_job,
+                        extra=autocheck_vars.get(key)) != 0:
             print(f"Stopped: '{key}' failed.")
             break
 
